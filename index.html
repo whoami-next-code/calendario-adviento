@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Magical Advent Calendar · Milagros Rosario</title>
+  <meta name="description" content="Un calendario de Adviento hecho a mano para Milagros Rosario. Veinticuatro retazos, veinticuatro sorpresas.">
+  <meta name="theme-color" content="#FFF8F0">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/quilt.css">
+</head>
+<body>
+  <a class="skip" href="#quilt">Saltar a la colcha</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <section class="welcome" id="welcome" aria-labelledby="welcome-title">
+    <div class="welcome-cloth">
+      <h1 id="welcome-title" class="script welcome-name">Milagros Rosario</h1>
+      <p class="lede">Un diciembre mágico para ti. 24 pequeños detalles, 24 razones para sonreír. Cada día guarda una sorpresa especial para ti.</p>
+      <div class="welcome-quilt" aria-hidden="true" id="welcomeQuilt"></div>
+      <button class="cloth-btn cloth-btn-primary" id="enterBtn" type="button">Descubrir mi calendario</button>
+    </div>
+  </section>
+
+  <div class="stage is-hidden" id="stage">
+    <header class="quilt-head">
+      <div class="label-panel">
+        <h2 class="display">La colcha de Milagros</h2>
+        <p class="script label-note">Veinticuatro retazos, hechos para ti. Algunos esconden un premio.</p>
+      </div>
+      <div class="progress-panel">
+        <p class="progress-count" id="progressCount">0 de 24 sorpresas descubiertas</p>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0" id="progressBar">
+          <span class="progress-fill" id="progressFill"></span>
+        </div>
+        <p class="progress-note" id="progressNote">La colcha espera el primer retazo.</p>
+        <p class="next-patch" id="nextPatch">Siguiente retazo: 1</p>
+        <p class="prize-tally" id="prizeTally">0 premios encontrados</p>
+        <button class="cloth-btn cloth-btn-quiet" id="revisitBtn" type="button">Volver a las sorpresas abiertas</button>
+      </div>
+    </header>
+
+    <main id="quilt" class="quilt" aria-label="Colcha de Adviento con 24 retazos"></main>
+
+    <p class="complete-banner is-hidden" id="completeBanner">Los 24 retazos están abiertos. La colcha quedó completa para ti, Milagros.</p>
+  </div>
+
+  <div class="veil is-hidden" id="veil" hidden></div>
+
+  <article class="surprise is-hidden" id="surprise" hidden role="dialog" aria-modal="true" aria-labelledby="surpriseTitle">
+    <div class="surprise-cloth">
+      <p class="surprise-day" id="surpriseDay"></p>
+      <div class="surprise-art" id="surpriseArt" aria-hidden="true"></div>
+      <h3 class="display" id="surpriseTitle"></h3>
+      <div class="surprise-body" id="surpriseBody"></div>
+      <button class="cloth-btn cloth-btn-primary" id="closeSurprise" type="button">Volver a la colcha</button>
+    </div>
+  </article>
+
+  <div class="finale is-hidden" id="finale" hidden role="dialog" aria-modal="true" aria-labelledby="finaleTitle">
+    <div class="finale-cloth">
+      <div class="gift" id="gift" aria-hidden="true">
+        <span class="gift-lid"></span>
+        <span class="gift-box"></span>
+        <span class="gift-ribbon"></span>
+      </div>
+      <h3 class="display" id="finaleTitle">Una carta para Milagros Rosario</h3>
+      <p class="finale-letter">Milagros, que nunca te falten motivos para sonreír, sueños por cumplir y momentos que hagan brillar tus días. Que esta Navidad esté llena de magia y cosas bonitas.</p>
+      <p class="script finale-close">Con cariño, para ti.</p>
+      <button class="cloth-btn cloth-btn-primary" id="closeFinale" type="button">Volver a la colcha</button>
+    </div>
+  </div>
+
+  <aside class="revisit is-hidden" id="revisit" hidden>
+    <div class="revisit-cloth">
+      <h3 class="display">Retazos ya abiertos</h3>
+      <div class="revisit-list" id="revisitList"></div>
+      <button class="cloth-btn cloth-btn-quiet" id="closeRevisit" type="button">Cerrar</button>
+    </div>
+  </aside>
+
+  <script src="js/surprises.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
