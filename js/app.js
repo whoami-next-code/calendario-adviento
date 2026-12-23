@@ -206,7 +206,7 @@
     ctx.fillText(`Retazo ${item.day}`, 540, 910);
     ctx.fillStyle = "#A93650";
     ctx.font = '600 48px "Caveat", cursive';
-    ctx.fillText("Para mi amor", 540, 970);
+    ctx.fillText("Para mi Milagritos", 540, 970);
     ctx.fillStyle = "#3a2428";
     ctx.font = '400 32px "Source Sans 3", sans-serif';
     ctx.fillText("Vale para canjear este premio juntos.", 540, 1035);
@@ -235,7 +235,7 @@
     ctx.fillText("MI CUPONERA", 540, 200);
     ctx.fillStyle = "#3a2428";
     ctx.font = '600 42px "Caveat", cursive';
-    ctx.fillText("Para mi amor", 540, 258);
+    ctx.fillText("Para mi Milagritos", 540, 258);
     let y = 310;
     for (const item of items) {
       if (item.photo) {

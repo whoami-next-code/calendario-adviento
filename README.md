@@ -1,4 +1,4 @@
-# My Magical Advent Calendar · Mi amor
+# Para mi Milagritos
 
 Calendario de Adviento interactivo: una colcha de 24 retazos. Algunos días esconden premios canjeables, como una torta de chocolate, un pollo a la brasa o un paseo por Huancayo.
 
