@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Magical Advent Calendar · Milagros Rosario</title>
-  <meta name="description" content="Un calendario de Adviento hecho a mano para Milagros Rosario. Veinticuatro retazos, veinticuatro sorpresas.">
+  <title>My Magical Advent Calendar · Mi amor</title>
+  <meta name="description" content="Un calendario de Adviento hecho a mano para mi amor. Veinticuatro retazos, veinticuatro sorpresas.">
   <meta name="theme-color" content="#FFF8F0">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/fonts.css">
@@ -16,8 +16,8 @@
 
   <section class="welcome" id="welcome" aria-labelledby="welcome-title">
     <div class="welcome-cloth">
-      <h1 id="welcome-title" class="script welcome-name">Milagros Rosario</h1>
-      <p class="lede">Un diciembre mágico para ti. 24 pequeños detalles, 24 razones para sonreír. Cada día guarda una sorpresa especial para ti.</p>
+      <h1 id="welcome-title" class="script welcome-name">Mi amor</h1>
+      <p class="lede">Un diciembre mágico para ti. 24 pequeños detalles, 24 razones para sonreír. Cada día guarda una sorpresa especial para ti, amor.</p>
       <div class="welcome-quilt" aria-hidden="true" id="welcomeQuilt"></div>
       <button class="cloth-btn cloth-btn-primary" id="enterBtn" type="button">Descubrir mi calendario</button>
     </div>
@@ -26,7 +26,7 @@
   <div class="stage is-hidden" id="stage">
     <header class="quilt-head">
       <div class="label-panel">
-        <h2 class="display">La colcha de Milagros</h2>
+        <h2 class="display">La colcha de mi amor</h2>
         <p class="script label-note">Veinticuatro retazos, hechos para ti. Algunos esconden un premio.</p>
       </div>
       <div class="progress-panel">
@@ -37,13 +37,14 @@
         <p class="progress-note" id="progressNote">La colcha espera el primer retazo.</p>
         <p class="next-patch" id="nextPatch">Siguiente retazo: 1</p>
         <p class="prize-tally" id="prizeTally">0 premios encontrados</p>
+        <button class="cloth-btn cloth-btn-primary" id="cuponeraBtn" type="button">Abrir mi cuponera</button>
         <button class="cloth-btn cloth-btn-quiet" id="revisitBtn" type="button">Volver a las sorpresas abiertas</button>
       </div>
     </header>
 
     <main id="quilt" class="quilt" aria-label="Colcha de Adviento con 24 retazos"></main>
 
-    <p class="complete-banner is-hidden" id="completeBanner">Los 24 retazos están abiertos. La colcha quedó completa para ti, Milagros.</p>
+    <p class="complete-banner is-hidden" id="completeBanner">Los 24 retazos están abiertos. La colcha quedó completa para ti, amor.</p>
   </div>
 
   <div class="veil is-hidden" id="veil" hidden></div>
@@ -65,9 +66,9 @@
         <span class="gift-box"></span>
         <span class="gift-ribbon"></span>
       </div>
-      <h3 class="display" id="finaleTitle">Una carta para Milagros Rosario</h3>
-      <p class="finale-letter">Milagros, que nunca te falten motivos para sonreír, sueños por cumplir y momentos que hagan brillar tus días. Que esta Navidad esté llena de magia y cosas bonitas.</p>
-      <p class="script finale-close">Con cariño, para ti.</p>
+      <h3 class="display" id="finaleTitle">Una carta para mi amor</h3>
+      <p class="finale-letter">Amor, que nunca te falten motivos para sonreír, sueños por cumplir y momentos que hagan brillar tus días. Que esta Navidad esté llena de magia y cosas bonitas.</p>
+      <p class="script finale-close">Con todo mi cariño, para ti.</p>
       <button class="cloth-btn cloth-btn-primary" id="closeFinale" type="button">Volver a la colcha</button>
     </div>
   </div>
@@ -77,6 +78,16 @@
       <h3 class="display">Retazos ya abiertos</h3>
       <div class="revisit-list" id="revisitList"></div>
       <button class="cloth-btn cloth-btn-quiet" id="closeRevisit" type="button">Cerrar</button>
+    </div>
+  </aside>
+
+  <aside class="cuponera is-hidden" id="cuponera" hidden>
+    <div class="cuponera-cloth">
+      <h3 class="display">Mi cuponera</h3>
+      <p class="cuponera-note">Aquí se guardan los premios que vas ganando. Envíamelos con su plantilla para canjearlos, amor.</p>
+      <div class="cuponera-list" id="cuponeraList"></div>
+      <button class="cloth-btn cloth-btn-primary" id="sendCuponera" type="button">Enviar mi cuponera</button>
+      <button class="cloth-btn cloth-btn-quiet" id="closeCuponera" type="button">Cerrar</button>
     </div>
   </aside>
 

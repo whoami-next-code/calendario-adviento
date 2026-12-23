@@ -1,0 +1,8 @@
+{
+  "name": "calendario-adviento",
+  "private": true,
+  "description": "Calendario de Adviento estatico para publicar en Amplify",
+  "scripts": {
+    "build": "node scripts/build-static.js"
+  }
+}

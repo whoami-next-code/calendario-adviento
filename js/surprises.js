@@ -3,36 +3,38 @@ window.SURPRISES = [
     day: 1,
     kind: "message",
     title: "Un comienzo suave",
-    message: "Milagros, este primer retazo abre diciembre con calma. Que hoy encuentres un momento pequeño y bonito, de esos que caben en la palma de la mano y aun así alegran el día entero.",
+    message: "Amor, este primer retazo abre diciembre con calma. Que hoy encuentres un momento pequeño y bonito, de esos que caben en la palma de la mano y aun así alegran el día entero.",
     art: "bow"
   },
   {
     day: 2,
     kind: "poem",
     title: "Nieve en la ventana",
-    message: "Cae la nieve sin prisa,\ncomo si el cielo bordara.\nTú, Milagros, no corras:\ndeja que diciembre te encuentre.",
+    message: "Cae la nieve sin prisa,\ncomo si el cielo bordara.\nTú, mi amor, no corras:\ndeja que diciembre te encuentre.",
     art: "snow"
   },
   {
     day: 3,
     kind: "progressive",
     title: "Una frase que se cose sola",
-    message: "Lo que haces con cuidado también puede ser ligero. Hoy basta con un paso amable hacia lo que te importa.",
+    message: "Lo que haces con cuidado también puede ser ligero. Hoy basta con un paso amable hacia lo que te importa, amor.",
     art: "thread"
   },
   {
     day: 4,
     kind: "question",
     title: "Una pregunta para sonreír",
-    message: "Si diciembre tuviera un sabor, ¿sería canela, mandarina o chocolate caliente? No hay respuesta correcta: solo la que te haga sonreír al pensarla.",
+    message: "Si diciembre tuviera un sabor, ¿sería canela, mandarina o chocolate caliente? No hay respuesta correcta: solo la que te haga sonreír al pensarla, mi amor.",
     art: "cocoa"
   },
   {
     day: 5,
-    kind: "challenge",
-    title: "Mini reto de luz",
-    message: "Hoy, enciende una luz cálida, aunque sea la de una lámpara pequeña, y quédate un minuto sin prisa. El reto termina cuando notes que el cuarto se siente un poco más amable.",
-    art: "light"
+    kind: "prize",
+    title: "Un paseo junto al agua",
+    prize: "Paseo a la Laguna de Paca",
+    message: "Amor, este cupón vale por un día en la Laguna de Paca, cerca de Jauja: agua quieta, montañas y una foto juntos. Envíame la plantilla cuando quieras ir.",
+    photo: "assets/paseos/laguna-paca.jpg",
+    art: "gift"
   },
   {
     day: 6,
@@ -44,16 +46,18 @@ window.SURPRISES = [
   },
   {
     day: 7,
-    kind: "curiosity",
-    title: "Una curiosidad de diciembre",
-    message: "En muchos hogares, el calendario de Adviento nació como una forma sencilla de contar los días: una puerta, una espera, un detalle. La magia no estaba en el objeto, sino en abrir despacio.",
-    art: "calendar"
+    kind: "prize",
+    title: "Un paseo para mirar despacio",
+    prize: "Paseo al Parque de la Identidad Huanca",
+    message: "Amor, este cupón vale por una tarde en el Parque de la Identidad Huanca, entre mates, piedra y fotos juntos. Envíame la plantilla cuando quieras canjearlo.",
+    photo: "assets/paseos/identidad-huanca.jpg",
+    art: "gift"
   },
   {
     day: 8,
     kind: "letter",
     title: "Una carta doblada",
-    message: "Milagros, esta carta no trae prisa. Trae un deseo simple: que estos días te traten con ternura y que encuentres belleza en lo cotidiano. Toca el papel para desplegarla.",
+    message: "Amor, esta carta no trae prisa. Trae un deseo simple: que estos días te traten con ternura y que encuentres belleza en lo cotidiano. Toca el papel para desplegarla.",
     art: "letter"
   },
   {
@@ -61,7 +65,8 @@ window.SURPRISES = [
     kind: "prize",
     title: "Un premio dulce",
     prize: "Torta de chocolate",
-    message: "Milagros, este retazo esconde un premio de verdad: una torta de chocolate, servida sin prisa. Canjéalo conmigo cuando te provoque.",
+    message: "Amor, este retazo esconde un premio de verdad: una torta de chocolate, servida sin prisa. Guárdalo en tu cuponera y envíamelo cuando quieras canjearlo.",
+    photo: "assets/premios/torta-chocolate.jpg",
     art: "cake"
   },
   {
@@ -80,9 +85,9 @@ window.SURPRISES = [
     kind: "gallery",
     title: "Tres estampas de invierno",
     slides: [
-      { caption: "Ramas con nieve", art: "pine" },
-      { caption: "Una vela quieta", art: "light" },
-      { caption: "Un lazo de tela", art: "bow" }
+      { caption: "Ramas con nieve", photo: "assets/estampas/ramas-nieve.jpg", art: "pine" },
+      { caption: "Una vela quieta", photo: "assets/estampas/vela.jpg", art: "light" },
+      { caption: "Un lazo de tela", photo: "assets/estampas/lazo.jpg", art: "bow" }
     ],
     art: "pine"
   },
@@ -91,11 +96,11 @@ window.SURPRISES = [
     kind: "stars",
     title: "Elige una estrella",
     stars: [
-      "Que hoy te salga bien algo que te importa.",
+      "Que hoy te salga bien algo que te importa, amor.",
       "Que encuentres un rato solo para ti.",
       "Que una canción te acompañe sin buscarla.",
       "Que la noche llegue suave.",
-      "Que mañana tenga una sorpresa amable."
+      "Que mañana tenga una sorpresa amable, mi amor."
     ],
     art: "star"
   },
@@ -104,29 +109,32 @@ window.SURPRISES = [
     kind: "prize",
     title: "Un premio para compartir",
     prize: "Pollo a la brasa",
-    message: "Hoy el retazo trae mesa puesta: un pollo a la brasa, con su guarnición y tiempo para conversar. El vale se canjea conmigo, el día que tú elijas.",
+    message: "Hoy el retazo trae mesa puesta: un pollo a la brasa, con su guarnición y tiempo para conversar. El cupón se canjea enviándome la plantilla el día que tú elijas.",
+    photo: "assets/premios/pollo-brasa.jpg",
     art: "gift"
   },
   {
     day: 14,
     kind: "poem",
     title: "Hilo dorado",
-    message: "Hay días que se cosen despacio.\nUn gesto, una taza, una ventana.\nMilagros, que el tuyo tenga\nun hilo de oro en la costura.",
+    message: "Hay días que se cosen despacio.\nUn gesto, una taza, una ventana.\nAmor, que el tuyo tenga\nun hilo de oro en la costura.",
     art: "thread"
   },
   {
     day: 15,
     kind: "gift",
     title: "Un regalo de tela",
-    message: "Toca el paquetito. Dentro no hay un objeto: hay un recordatorio. Mereces detalles hechos con tiempo.",
+    message: "Toca el paquetito. Dentro no hay un objeto: hay un recordatorio. Mereces detalles hechos con tiempo, mi amor.",
     art: "gift"
   },
   {
     day: 16,
-    kind: "challenge",
-    title: "Mini reto de palabras",
-    message: "Escribe, en un papel o en una nota, tres cosas sencillas que te gusten de diciembre. No tienen que ser grandes. Luego léelas en voz baja.",
-    art: "letter"
+    kind: "prize",
+    title: "Un mirador solo nuestro",
+    prize: "Atardecer en el Cerrito de la Libertad",
+    message: "Este cupón es para subir al Cerrito de la Libertad, mirar Huancayo desde arriba y quedarnos un rato sin prisa. Mándame la plantilla el día que quieras ir.",
+    photo: "assets/paseos/cerrito.jpg",
+    art: "gift"
   },
   {
     day: 17,
@@ -140,29 +148,31 @@ window.SURPRISES = [
     kind: "prize",
     title: "Tú eliges el antojo",
     prize: "Tu antojo favorito",
-    message: "Este premio no trae menú fijo. Vale por ese antojo que se te antoje de verdad: pizza, helado, sushi o lo que te haga sonreír. Tú lo nombras y yo lo cumplo.",
+    message: "Este premio no trae menú fijo. Vale por ese antojo que se te antoje de verdad: pizza, helado, sushi o lo que te haga sonreír. Tú lo nombras, me lo envías y yo lo cumplo.",
+    photo: "assets/premios/antojo.jpg",
     art: "gift"
   },
   {
     day: 19,
     kind: "wish",
     title: "Buenos deseos",
-    message: "Que esta semana te deje espacio para respirar, para reír sin motivo grande y para cuidar lo que ya es tuyo. No todos los días tienen que ser extraordinarios, Milagros: algunos solo necesitan ser amables.",
+    message: "Que esta semana te deje espacio para respirar, para reír sin motivo grande y para cuidar lo que ya es tuyo. No todos los días tienen que ser extraordinarios, amor: algunos solo necesitan ser amables.",
     art: "heart"
   },
   {
     day: 20,
-    kind: "riddle",
-    title: "Otra adivinanza",
-    message: "Tengo hojas que no caen en invierno y perfume de bosque. En diciembre me visten de luces. ¿Qué soy?",
-    answer: "Un árbol de Navidad, o una rama de pino.",
+    kind: "prize",
+    title: "Un paseo entre torres",
+    prize: "Paseo a Torre Torre",
+    message: "Amor, este vale es para caminar entre las torres de arcilla de Torre Torre y ver el valle desde lo alto. Envíame el cupón cuando quieras que salgamos.",
+    photo: "assets/paseos/torre-torre.jpg",
     art: "pine"
   },
   {
     day: 21,
     kind: "letter",
     title: "Carta de mitad de espera",
-    message: "Quedan pocos retazos. Esta carta dice algo sencillo: vas bien. No por haber abierto puertas, sino por haberte dado este rato. Toca para desplegar.",
+    message: "Quedan pocos retazos. Esta carta dice algo sencillo: vas bien, mi amor. No por haber abierto puertas, sino por haberte dado este rato. Toca para desplegar.",
     art: "letter"
   },
   {
@@ -181,14 +191,15 @@ window.SURPRISES = [
     kind: "prize",
     title: "Premio de víspera",
     prize: "Una cita solo nuestra",
-    message: "Mañana se abre el último retazo. Hoy el premio es tiempo: una cita sin pantallas, con comida rica y el plan que tú prefieras. Canjéalo conmigo cuando quieras.",
+    message: "Mañana se abre el último retazo. Hoy el premio es tiempo: una cita sin pantallas, con comida rica y el plan que tú prefieras en Huancayo. Envíame este cupón cuando quieras canjearlo.",
+    photo: "assets/premios/cita.jpg",
     art: "heart"
   },
   {
     day: 24,
     kind: "finale",
     title: "El último retazo",
-    message: "Milagros, que nunca te falten motivos para sonreír, sueños por cumplir y momentos que hagan brillar tus días. Que esta Navidad esté llena de magia y cosas bonitas.",
+    message: "Amor, que nunca te falten motivos para sonreír, sueños por cumplir y momentos que hagan brillar tus días. Que esta Navidad esté llena de magia y cosas bonitas.",
     art: "gift"
   }
 ];

@@ -1,13 +1,19 @@
-# My Magical Advent Calendar · Milagros Rosario
+# My Magical Advent Calendar · Mi amor
 
-Calendario de Adviento interactivo: una colcha de 24 retazos. Algunos días esconden premios canjeables, como una torta de chocolate o un pollo a la brasa.
+Calendario de Adviento interactivo: una colcha de 24 retazos. Algunos días esconden premios canjeables, como una torta de chocolate, un pollo a la brasa o un paseo por Huancayo.
 
 ## Premios para canjear
 
+- Día 5: Paseo a la Laguna de Paca
+- Día 7: Paseo al Parque de la Identidad Huanca
 - Día 9: Torta de chocolate
 - Día 13: Pollo a la brasa
+- Día 16: Atardecer en el Cerrito de la Libertad
 - Día 18: Tu antojo favorito
+- Día 20: Paseo a Torre Torre
 - Día 23: Una cita solo nuestra
+
+Los cupones se guardan en **Mi cuponera**. Para canjearlos, ella te envía por WhatsApp al **931 005 970** una plantilla con la foto del premio.
 
 Puedes cambiar esos nombres y textos en `js/surprises.js`.
 
@@ -37,9 +43,11 @@ git push -u origin main
 
 ## Desplegar en AWS Amplify
 
-1. Entra en [AWS Amplify Hosting](https://console.aws.amazon.com/amplify/).
-2. Elige **Create new app** y conecta el repositorio de Git.
-3. Amplify detectará `amplify.yml`. No hace falta comando de build: el sitio ya es HTML, CSS y JS.
-4. Publica. Amplify entregará una URL `https://….amplifyapp.com`.
+1. Entra en [AWS Amplify](https://console.aws.amazon.com/amplify/).
+2. Elige **Deploy from GitHub** y conecta el repositorio, rama `main`.
+3. Amplify leerá `amplify.jsonc`: instalará con `npm install`, ejecutará `npm run build` y publicará la carpeta `dist`.
+4. Publica. Amplify entregará una URL `https://….amplify.app`.
+
+El sitio sigue siendo HTML, CSS y JS. El `package.json` solo existe para que Amplify pueda instalar y copiar esos archivos a `dist`.
 
 El progreso y los premios canjeados se guardan en el navegador de quien abre el calendario.

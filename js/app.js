@@ -1,6 +1,7 @@
 (() => {
   const STORE = "milagros-rosario-advent";
   const PRIZE_STORE = "milagros-rosario-advent-prizes";
+  const REDEEM_PHONE = "51931005970";
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const welcome = document.getElementById("welcome");
   const stage = document.getElementById("stage");
@@ -13,6 +14,11 @@
   const progressNote = document.getElementById("progressNote");
   const nextPatch = document.getElementById("nextPatch");
   const prizeTally = document.getElementById("prizeTally");
+  const cuponeraBtn = document.getElementById("cuponeraBtn");
+  const cuponera = document.getElementById("cuponera");
+  const cuponeraList = document.getElementById("cuponeraList");
+  const sendCuponera = document.getElementById("sendCuponera");
+  const closeCuponera = document.getElementById("closeCuponera");
   const completeBanner = document.getElementById("completeBanner");
   const veil = document.getElementById("veil");
   const surpriseEl = document.getElementById("surprise");
@@ -78,6 +84,269 @@
     return window.SURPRISES.find((item) => item.day === day);
   }
 
+  function foundPrizes() {
+    return window.SURPRISES.filter((item) => item.kind === "prize" && opened.includes(item.day));
+  }
+
+  function waLink(text) {
+    return `https://wa.me/${REDEEM_PHONE}?text=${encodeURIComponent(text)}`;
+  }
+
+  function couponMessage(item) {
+    return `Amor, quiero canjear mi cupón del retazo ${item.day}: ${item.prize}.`;
+  }
+
+  function cuponeraMessage() {
+    const items = foundPrizes();
+    if (!items.length) return "Amor, todavía no tengo cupones en mi cuponera.";
+    return `Amor, te envío mi cuponera para canjear:\n${items.map((item) => `- Retazo ${item.day}: ${item.prize}`).join("\n")}`;
+  }
+
+  const imageCache = new Map();
+
+  function loadImage(src) {
+    if (imageCache.has(src)) return imageCache.get(src);
+    const promise = new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = reject;
+      img.src = src;
+    });
+    imageCache.set(src, promise);
+    return promise;
+  }
+
+  function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+    const words = String(text).split(/\s+/).filter(Boolean);
+    const lines = [];
+    let current = "";
+    words.forEach((word) => {
+      const next = current ? `${current} ${word}` : word;
+      if (ctx.measureText(next).width > maxWidth && current) {
+        lines.push(current);
+        current = word;
+      } else {
+        current = next;
+      }
+    });
+    if (current) lines.push(current);
+    const shown = lines.slice(0, maxLines);
+    if (lines.length > maxLines && shown.length) {
+      shown[shown.length - 1] = `${shown[shown.length - 1].replace(/\s+\S*$/, "")}…`;
+    }
+    shown.forEach((line, index) => ctx.fillText(line, x, y + index * lineHeight));
+    return shown.length * lineHeight;
+  }
+
+  function canvasToBlob(canvas) {
+    return new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.92));
+  }
+
+  function canShareFile(file) {
+    try {
+      return Boolean(navigator.canShare && navigator.canShare({ files: [file] }));
+    } catch {
+      return false;
+    }
+  }
+
+  async function drawCoverPhoto(ctx, src, x, y, w, h) {
+    const img = await loadImage(src);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x, y, w, h);
+    ctx.clip();
+    const scale = Math.max(w / img.width, h / img.height);
+    const dw = img.width * scale;
+    const dh = img.height * scale;
+    ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+    ctx.restore();
+    ctx.strokeStyle = "#A93650";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(x, y, w, h);
+  }
+
+  function paintCouponFrame(ctx, width, height) {
+    ctx.fillStyle = "#FFF8F0";
+    ctx.fillRect(0, 0, width, height);
+    ctx.strokeStyle = "#A93650";
+    ctx.lineWidth = 18;
+    ctx.strokeRect(24, 24, width - 48, height - 48);
+    ctx.strokeStyle = "#D6B477";
+    ctx.setLineDash([18, 14]);
+    ctx.lineWidth = 4;
+    ctx.strokeRect(48, 48, width - 96, height - 96);
+    ctx.setLineDash([]);
+  }
+
+  async function drawCouponTemplate(item) {
+    await document.fonts.ready;
+    const canvas = document.createElement("canvas");
+    canvas.width = 1080;
+    canvas.height = 1350;
+    const ctx = canvas.getContext("2d");
+    paintCouponFrame(ctx, canvas.width, canvas.height);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#A93650";
+    ctx.font = '600 42px "Caveat", cursive';
+    ctx.fillText("Plantilla para canjear", 540, 118);
+    ctx.fillStyle = "#7d2740";
+    ctx.font = '700 68px "Big Shoulders Display", sans-serif';
+    wrapText(ctx, (item.prize || item.title).toUpperCase(), 540, 200, 900, 70, 2);
+    if (item.photo) {
+      try {
+        await drawCoverPhoto(ctx, item.photo, 90, 330, 900, 520);
+      } catch {
+        ctx.fillStyle = "#F5DDE3";
+        ctx.fillRect(90, 330, 900, 520);
+      }
+    }
+    ctx.fillStyle = "#3a2428";
+    ctx.font = '400 34px "Source Sans 3", sans-serif';
+    ctx.fillText(`Retazo ${item.day}`, 540, 910);
+    ctx.fillStyle = "#A93650";
+    ctx.font = '600 48px "Caveat", cursive';
+    ctx.fillText("Para mi amor", 540, 970);
+    ctx.fillStyle = "#3a2428";
+    ctx.font = '400 32px "Source Sans 3", sans-serif';
+    ctx.fillText("Vale para canjear este premio juntos.", 540, 1035);
+    ctx.fillStyle = "#7d2740";
+    ctx.font = '700 44px "Big Shoulders Display", sans-serif';
+    ctx.fillText("CUPÓN PARA CANJEAR", 540, 1125);
+    ctx.fillStyle = "#5c3d44";
+    ctx.font = '400 28px "Source Sans 3", sans-serif';
+    ctx.fillText("Colcha de Adviento · cupón para WhatsApp", 540, 1205);
+    return canvas;
+  }
+
+  async function drawCuponeraTemplate(items) {
+    await document.fonts.ready;
+    const canvas = document.createElement("canvas");
+    canvas.width = 1080;
+    canvas.height = Math.max(1350, 520 + items.length * 150);
+    const ctx = canvas.getContext("2d");
+    paintCouponFrame(ctx, canvas.width, canvas.height);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#A93650";
+    ctx.font = '600 46px "Caveat", cursive';
+    ctx.fillText("Cuponera para canjear", 540, 120);
+    ctx.fillStyle = "#7d2740";
+    ctx.font = '700 72px "Big Shoulders Display", sans-serif';
+    ctx.fillText("MI CUPONERA", 540, 200);
+    ctx.fillStyle = "#3a2428";
+    ctx.font = '600 42px "Caveat", cursive';
+    ctx.fillText("Para mi amor", 540, 258);
+    let y = 310;
+    for (const item of items) {
+      if (item.photo) {
+        try {
+          await drawCoverPhoto(ctx, item.photo, 90, y, 180, 120);
+        } catch {
+          ctx.fillStyle = "#F5DDE3";
+          ctx.fillRect(90, y, 180, 120);
+        }
+      }
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#7d2740";
+      ctx.font = '700 36px "Big Shoulders Display", sans-serif';
+      wrapText(ctx, (item.prize || item.title).toUpperCase(), 300, y + 42, 680, 40, 2);
+      ctx.fillStyle = "#3a2428";
+      ctx.font = '400 28px "Source Sans 3", sans-serif';
+      const sent = prizes.includes(item.day) ? "ya enviado" : "listo para canjear";
+      ctx.fillText(`Retazo ${item.day} · ${sent}`, 300, y + 108);
+      y += 150;
+      ctx.textAlign = "center";
+    }
+    ctx.fillStyle = "#7d2740";
+    ctx.font = '700 44px "Big Shoulders Display", sans-serif';
+    ctx.fillText("CUPONERA PARA CANJEAR", 540, canvas.height - 120);
+    ctx.fillStyle = "#5c3d44";
+    ctx.font = '400 28px "Source Sans 3", sans-serif';
+    ctx.fillText("Colcha de Adviento · plantilla de cuponera", 540, canvas.height - 70);
+    return canvas;
+  }
+
+  async function packShare(canvas, fileName, text, note) {
+    const blob = await canvasToBlob(canvas);
+    const file = new File([blob], fileName, { type: "image/jpeg" });
+    return { canvas, blob, file, fileName, text, note };
+  }
+
+  function copyCanvasImage(canvas) {
+    if (!navigator.clipboard || !window.ClipboardItem || !canvas) return Promise.resolve(false);
+    const pngPromise = new Promise((resolve, reject) => {
+      canvas.toBlob((png) => {
+        if (png) resolve(png);
+        else reject(new Error("png"));
+      }, "image/png");
+    });
+    return navigator.clipboard.write([new ClipboardItem({ "image/png": pngPromise })]).then(() => true).catch(() => false);
+  }
+
+  function openRedeemChat(text) {
+    window.open(waLink(text), "_blank", "noopener");
+  }
+
+  async function sharePacked(pack, statusEl, onSent) {
+    const shareText = `${pack.text}\n${pack.note || "Te envío la plantilla del cupón."}`;
+    if (canShareFile(pack.file) && navigator.share) {
+      try {
+        await navigator.share({
+          files: [pack.file],
+          title: "Cupón para canjear",
+          text: shareText
+        });
+        onSent();
+        if (statusEl) statusEl.textContent = "Plantilla enviada.";
+        return "shared";
+      } catch (error) {
+        if (error && error.name === "AbortError") {
+          if (statusEl) statusEl.textContent = "No se envió la plantilla. Puedes intentarlo de nuevo.";
+          return "cancelled";
+        }
+      }
+    }
+    const copied = pack.copied ?? (await copyCanvasImage(pack.canvas));
+    openRedeemChat(copied ? `${shareText}\nLa plantilla ya está lista para pegarla en este chat.` : shareText);
+    onSent();
+    if (statusEl) {
+      statusEl.textContent = copied
+        ? "Se abrió el chat. Pega la plantilla para enviarla."
+        : "Se abrió el chat para enviar la plantilla.";
+    }
+    return copied ? "copied" : "opened";
+  }
+
+  async function attachTemplatePreview(item, host) {
+    const preview = document.createElement("img");
+    preview.className = "coupon-template";
+    preview.alt = `Plantilla del cupón: ${item.prize}`;
+    const photo = host.querySelector(".coupon-photo");
+    if (photo) photo.replaceWith(preview);
+    else host.insertBefore(preview, host.firstChild);
+    try {
+      const canvas = await drawCouponTemplate(item);
+      preview.src = canvas.toDataURL("image/jpeg", 0.86);
+      return canvas;
+    } catch {
+      preview.remove();
+      return null;
+    }
+  }
+
+  function markPrizeSent(day) {
+    if (prizes.includes(day)) return;
+    prizes.push(day);
+    prizes.sort((a, b) => a - b);
+    savePrizes();
+    updateProgress();
+  }
+
+  function prizePhoto(item, className) {
+    if (!item.photo) return "";
+    return `<img class="${className}" src="${item.photo}" alt="${item.prize || item.title}">`;
+  }
+
   function paintWelcomeQuilt() {
     const fabrics = ["rose", "pine", "pastel", "cherry", "gold", "cream", "stripe", "pine-stripe", "rose", "pastel", "gold", "cream"];
     welcomeQuilt.innerHTML = fabrics.map((fabric) => `<span data-fabric="${fabric}"></span>`).join("");
@@ -129,8 +398,11 @@
     const found = prizeDays.filter((day) => opened.includes(day)).length;
     const redeemed = prizes.length;
     prizeTally.textContent = found
-      ? `${found} premio${found === 1 ? "" : "s"} encontrado${found === 1 ? "" : "s"} · ${redeemed} canjeado${redeemed === 1 ? "" : "s"}`
+      ? `${found} premio${found === 1 ? "" : "s"} en la cuponera · ${redeemed} enviado${redeemed === 1 ? "" : "s"}`
       : "0 premios encontrados";
+    sendCuponera.classList.toggle("is-disabled", found === 0);
+    sendCuponera.disabled = found === 0;
+    sendCuponera.setAttribute("aria-disabled", found === 0 ? "true" : "false");
     completeBanner.classList.toggle("is-hidden", count < 24);
     if (count === 24) burst(window.innerWidth / 2, 120, 28);
   }
@@ -165,7 +437,7 @@
   }
 
   function hideLayers() {
-    [surpriseEl, finale, revisit].forEach((el) => {
+    [surpriseEl, finale, revisit, cuponera].forEach((el) => {
       el.hidden = true;
       el.classList.add("is-hidden");
     });
@@ -179,7 +451,15 @@
   function renderSurprise(item) {
     surpriseDay.textContent = `Retazo ${item.day}`;
     surpriseTitle.textContent = item.title;
-    surpriseArt.innerHTML = arts[item.art] || arts.star;
+    if (item.photo) {
+      surpriseArt.classList.add("is-photo");
+      surpriseArt.removeAttribute("aria-hidden");
+      surpriseArt.innerHTML = prizePhoto(item, "prize-photo");
+    } else {
+      surpriseArt.classList.remove("is-photo");
+      surpriseArt.setAttribute("aria-hidden", "true");
+      surpriseArt.innerHTML = arts[item.art] || arts.star;
+    }
     surpriseBody.innerHTML = "";
 
     if (item.kind === "poem") {
@@ -267,7 +547,9 @@
       gallery.className = "gallery";
       item.slides.forEach((slide) => {
         const fig = document.createElement("figure");
-        fig.innerHTML = `${arts[slide.art]}<figcaption>${slide.caption}</figcaption>`;
+        fig.innerHTML = slide.photo
+          ? `<img src="${slide.photo}" alt="${slide.caption}"><figcaption>${slide.caption}</figcaption>`
+          : `${arts[slide.art]}<figcaption>${slide.caption}</figcaption>`;
         gallery.appendChild(fig);
       });
       surpriseBody.appendChild(gallery);
@@ -322,24 +604,42 @@
       copy.textContent = item.message;
       coupon.appendChild(copy);
       if (item.kind === "prize") {
+        const hint = document.createElement("p");
+        hint.className = "coupon-hint";
+        hint.textContent = "Para canjearlo, envíame esta plantilla.";
+        coupon.appendChild(hint);
+        const already = prizes.includes(item.day);
         const redeem = document.createElement("button");
         redeem.type = "button";
-        const already = prizes.includes(item.day);
         redeem.className = already ? "cloth-btn cloth-btn-quiet" : "cloth-btn cloth-btn-primary";
-        redeem.textContent = already ? "Premio canjeado" : "Canjear este premio";
-        redeem.disabled = already;
-        redeem.addEventListener("click", () => {
-          if (prizes.includes(item.day)) return;
-          prizes.push(item.day);
-          prizes.sort((a, b) => a - b);
-          savePrizes();
-          updateProgress();
-          redeem.className = "cloth-btn cloth-btn-quiet";
-          redeem.textContent = "Premio canjeado";
+        redeem.textContent = already ? "Cupón enviado" : "Enviar plantilla";
+        const status = document.createElement("p");
+        status.className = "share-status";
+        status.setAttribute("aria-live", "polite");
+        redeem.addEventListener("click", async () => {
           redeem.disabled = true;
-          burst(window.innerWidth / 2, window.innerHeight / 2, 18);
+          try {
+            const canvas = redeem._canvas || (await drawCouponTemplate(item));
+            redeem._canvas = canvas;
+            const copyPromise = copyCanvasImage(canvas);
+            const pack = await packShare(canvas, `cupon-retazo-${item.day}.jpg`, couponMessage(item));
+            pack.copied = await copyPromise;
+            await sharePacked(pack, status, () => {
+              markPrizeSent(item.day);
+              redeem.className = "cloth-btn cloth-btn-quiet";
+              redeem.textContent = "Cupón enviado";
+              burst(window.innerWidth / 2, window.innerHeight / 2, 18);
+            });
+            redeem.disabled = false;
+          } catch {
+            status.textContent = "No se pudo armar la plantilla. Inténtalo de nuevo.";
+            redeem.disabled = false;
+          }
         });
-        coupon.appendChild(redeem);
+        coupon.append(redeem, status);
+        attachTemplatePreview(item, coupon).then((canvas) => {
+          if (canvas) redeem._canvas = canvas;
+        });
       }
       surpriseBody.appendChild(coupon);
     } else if (item.kind === "challenge") {
@@ -402,6 +702,56 @@
     stage.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
   }
 
+  function openCuponera() {
+    cuponeraList.innerHTML = "";
+    const items = foundPrizes();
+    if (!items.length) {
+      cuponeraList.innerHTML = "<p>Todavía no hay cupones. Cuando abras un retazo con premio, aparecerá aquí para que me lo envíes.</p>";
+    } else {
+      items.forEach((item) => {
+        const ticket = document.createElement("article");
+        ticket.className = "coupon prize cuponera-ticket";
+        const sent = prizes.includes(item.day);
+        ticket.innerHTML = `
+          <p class="prize-name">${item.prize}</p>
+          <p>Retazo ${item.day}. ${sent ? "Este cupón ya fue enviado." : "Listo para canjear con su plantilla."}</p>
+        `;
+        const send = document.createElement("button");
+        send.type = "button";
+        send.className = sent ? "cloth-btn cloth-btn-quiet" : "cloth-btn cloth-btn-primary";
+        send.textContent = sent ? "Volver a enviar" : "Enviar plantilla";
+        const status = document.createElement("p");
+        status.className = "share-status";
+        status.setAttribute("aria-live", "polite");
+        send.addEventListener("click", async () => {
+          send.disabled = true;
+          try {
+            const canvas = send._canvas || (await drawCouponTemplate(item));
+            send._canvas = canvas;
+            const copyPromise = copyCanvasImage(canvas);
+            const pack = await packShare(canvas, `cupon-retazo-${item.day}.jpg`, couponMessage(item));
+            pack.copied = await copyPromise;
+            await sharePacked(pack, status, () => {
+              markPrizeSent(item.day);
+              send.className = "cloth-btn cloth-btn-quiet";
+              send.textContent = "Volver a enviar";
+            });
+            send.disabled = false;
+          } catch {
+            status.textContent = "No se pudo armar la plantilla. Inténtalo de nuevo.";
+            send.disabled = false;
+          }
+        });
+        ticket.append(send, status);
+        attachTemplatePreview(item, ticket).then((canvas) => {
+          if (canvas) send._canvas = canvas;
+        });
+        cuponeraList.appendChild(ticket);
+      });
+    }
+    showLayer(cuponera);
+  }
+
   function openRevisit() {
     revisitList.innerHTML = "";
     if (!opened.length) {
@@ -428,7 +778,35 @@
   closeSurprise.addEventListener("click", hideLayers);
   closeFinale.addEventListener("click", hideLayers);
   closeRevisit.addEventListener("click", hideLayers);
+  closeCuponera.addEventListener("click", hideLayers);
   revisitBtn.addEventListener("click", openRevisit);
+  cuponeraBtn.addEventListener("click", openCuponera);
+  sendCuponera.addEventListener("click", async () => {
+    const items = foundPrizes();
+    if (!items.length) return;
+    sendCuponera.disabled = true;
+    let status = cuponera.querySelector(".share-status-all");
+    if (!status) {
+      status = document.createElement("p");
+      status.className = "share-status share-status-all";
+      status.setAttribute("aria-live", "polite");
+      sendCuponera.insertAdjacentElement("afterend", status);
+    }
+    try {
+      const canvas = await drawCuponeraTemplate(items);
+      const copyPromise = copyCanvasImage(canvas);
+      const pack = await packShare(canvas, "cuponera-mi-amor.jpg", cuponeraMessage(), "Te envío la plantilla de la cuponera.");
+      pack.copied = await copyPromise;
+      await sharePacked(pack, status, () => {
+        items.forEach((item) => markPrizeSent(item.day));
+        openCuponera();
+      });
+    } catch {
+      status.textContent = "No se pudo armar la plantilla de la cuponera. Inténtalo de nuevo.";
+    } finally {
+      sendCuponera.disabled = !foundPrizes().length;
+    }
+  });
   veil.addEventListener("click", hideLayers);
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") hideLayers();
